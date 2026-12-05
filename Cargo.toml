@@ -1,0 +1,20 @@
+[package]
+name = "yt-cli"
+version = "0.2.0"
+edition = "2021"
+description = "Ultra-lightweight pure-Rust YouTube TUI downloader (no yt-dlp or ffmpeg required)"
+
+[dependencies]
+crossterm = "0.28"
+dirs = "5"
+ratatui = "0.29"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "process", "rt-multi-thread", "sync", "time"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
